@@ -150,10 +150,11 @@ aside.on{transform:translateX(0)}.cart-head{display:flex;justify-content:space-b
  <div class="trust"><div class="wrap trust-in">
   <div class="trust-item"><div class="trust-symbol">◇</div><div><b>تضمین اصالت کالا</b><small>خرید با اطمینان خاطر</small></div></div>
   <div class="trust-item"><div class="trust-symbol">◷</div><div><b>پشتیبانی در لحظه</b><small>سؤال داری؟ با ما تماس بگیر</small></div></div>
-  <div class="trust-item"><div class="trust-symbol">✓</div><div><b>مهلت تست ۲۴ ساعته</b><small>ببین، بررسی کن، مطمئن شو</small></div></div>
+  <div class="trust-item"><div class="trust-symbol">✓</div><div><b>۴۸ ساعت ضمانت بازگشت وجه</b><small>ببین، بررسی کن، مطمئن شو</small></div></div>
  </div></div>
  <section id="shop"><div class="wrap">
   <div class="section-head"><div><div class="kicker">PRODUCT COLLECTION</div><h2>مجموعه محصولات ما</h2><p class="desc">برای مشاهده جزئیات و ثبت سفارش، روی محصول موردنظر بزنید.</p></div></div>
+  <div style="border:1px solid var(--gold2);border-radius:8px;padding:12px 16px;margin-bottom:20px;line-height:2">📦 کلیه سفارشات طی ۱ الی ۲ روز کاری بسته‌بندی و به تیپاکس تحویل داده می‌شود.<br>✓ در صورت نارضایتی از سلامت و اصالت کالا، ۴۸ ساعت ضمانت بازگشت وجه دارد.</div>
   <div class="tools"><div class="chips" id="chips"></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="جست‌وجو در محصولات..."></label></div>
   <div class="grid" id="grid"></div>
  </div></section>
@@ -180,6 +181,7 @@ aside.on{transform:translateX(0)}.cart-head{display:flex;justify-content:space-b
 <div class="shade" id="shade"></div>
 <aside id="cartBox"><div class="cart-head"><h2>سبد خرید</h2><button class="close" id="cartClose">×</button></div><p class="cart-hint">تعداد هر محصول تا سقف موجودی انبار</p>
  <div id="items"></div><div class="total" id="total"></div>
+ <p class="cart-hint">هزینه ارسال: <b>پس‌کرایه تیپاکس</b></p>
  <label class="form-label" for="nm">نام و نام خانوادگی</label><input id="nm" autocomplete="name" placeholder="نام شما">
  <label class="form-label" for="ph">شماره موبایل</label><input id="ph" autocomplete="tel" inputmode="tel" placeholder="09xxxxxxxxx">
  <label class="form-label" for="ad">آدرس تحویل</label><textarea id="ad" placeholder="آدرس کامل را وارد کنید"></textarea>
@@ -191,7 +193,7 @@ aside.on{transform:translateX(0)}.cart-head{display:flex;justify-content:space-b
   <div class="detail-photo"><img id="detailImg" alt=""></div>
   <div class="detail-info"><div class="kicker" id="detailBrand"></div><h2 id="detailName"></h2><p>برای اطلاعات بیشتر یا ثبت سفارش، محصول را به سبد خرید اضافه کنید.</p>
    <div class="detail-price" id="detailPrice"></div>
-   <div class="detail-assurances"><span><i>✓</i> تضمین اصالت کالا</span><span><i>✓</i> پشتیبانی در لحظه</span><span><i>✓</i> مهلت تست ۲۴ ساعته</span></div>
+   <div class="detail-assurances"><span><i>✓</i> تضمین اصالت کالا</span><span><i>✓</i> پشتیبانی در لحظه</span><span><i>✓</i> ۴۸ ساعت ضمانت بازگشت وجه</span></div>
    <div class="detail-actions"><button class="primary" id="detailAdd">افزودن به سبد خرید</button><a class="secondary" id="detailTelegramShare" href="https://t.me/share/url" target="_blank" rel="noopener">اشتراک‌گذاری در تلگرام</a><button class="secondary" onclick="closeProduct()">بازگشت به محصولات</button></div>
   </div>
  </div>
@@ -205,7 +207,7 @@ const grid=document.getElementById('grid'),chips=document.getElementById('chips'
 const detailImg=document.getElementById('detailImg'),detailBrand=document.getElementById('detailBrand'),detailName=document.getElementById('detailName'),detailPrice=document.getElementById('detailPrice'),detailModal=document.getElementById('detailModal'),detailShade=document.getElementById('detailShade'),detailAdd=document.getElementById('detailAdd');
 const shade=document.getElementById('shade'),cartOpen=document.getElementById('cartOpen'),cartClose=document.getElementById('cartClose'),year=document.getElementById('year'),nm=document.getElementById('nm'),ph=document.getElementById('ph'),ad=document.getElementById('ad');
 let activeBrand='',detailProduct=null;
-const assuranceHTML='<div class="assurances"><span><i>✓</i> تضمین اصالت کالا</span><span><i>✓</i> پشتیبانی در لحظه</span><span><i>✓</i> مهلت تست ۲۴ ساعته</span></div>';
+const assuranceHTML='<div class="assurances"><span><i>✓</i> تضمین اصالت کالا</span><span><i>✓</i> پشتیبانی در لحظه</span><span><i>✓</i> ۴۸ ساعت ضمانت بازگشت وجه</span></div>';
 function oldPrice(p){return p.off?Math.round(p.price/(1-p.off/100)/1000)*1000:p.price}
 function discountPercent(p){return p.price?p.off:0}
 function show(){
@@ -250,7 +252,7 @@ cartOpen.onclick=openCart;cartClose.onclick=closeCart;shade.onclick=closeCart;
 function order(how){
  const e=Object.entries(cart);
  if(!e.length||!nm.value.trim()||!ph.value.trim()||!ad.value.trim()){msg.textContent='لطفاً سبد خرید و هر سه کادر اطلاعات را تکمیل کن.';return}
- const t=encodeURIComponent('سفارش جدید بازرگانی روغن موسی‌زاده\n'+e.map(([i,q])=>byId(i).n+' × '+q).join('\n')+'\n'+total.textContent+'\nنام: '+nm.value+'\nموبایل: '+ph.value+'\nآدرس: '+ad.value);
+ const t=encodeURIComponent('سفارش جدید بازرگانی روغن موسی‌زاده\n'+e.map(([i,q])=>byId(i).n+' × '+q).join('\n')+'\n'+total.textContent+'\nهزینه ارسال: پس‌کرایه تیپاکس\nنام: '+nm.value+'\nموبایل: '+ph.value+'\nآدرس: '+ad.value);
  location.href=how==='wa'?'https://wa.me/989105151520?text='+t:'sms:09105151520?body='+t;
 }
 year.textContent=new Date().getFullYear();
