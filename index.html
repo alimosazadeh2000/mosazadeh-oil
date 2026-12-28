@@ -97,17 +97,25 @@ aside.on{transform:translateX(0)}.cart-head{display:flex;justify-content:space-b
 .detail-actions{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:850px){nav{gap:17px}.hero{gap:12px;min-height:530px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-in{gap:30px}}
 @media(max-width:620px){
- .wrap{width:calc(100% - 30px)}header{height:66px}.brand-mark{width:33px;height:33px}.brand-name b{font-size:11px}.brand-name small{font-size:8px}nav{display:none}.cart-button{padding:7px 9px;font-size:9px}
- .hero{grid-template-columns:1fr;gap:0;min-height:0;padding:40px 0 22px;text-align:center}.eyebrow{justify-content:center;margin-bottom:12px}.eyebrow:before{display:none}h1{font-size:42px;line-height:1.5;letter-spacing:-1px}.hero-sub{font-size:12px;margin:10px auto 20px}.ctas{justify-content:center}.hero-note{justify-content:center;margin-top:22px}
- .hero-visual{min-height:285px;margin-top:4px}.hero-art{width:100%;max-width:470px}.hero-tag{bottom:4px;left:0;padding:7px 10px}
- .trust-in{grid-template-columns:1fr}.trust-item{padding:12px 3px;border-left:0;border-bottom:1px solid var(--line)}.trust-item:last-child{border:0}
- section{padding:55px 0}.section-head{display:block;margin-bottom:20px}h2{font-size:24px}
- .tools{display:block}.chips{margin-bottom:10px}.chip{padding:6px 10px;font-size:9px}.search{width:100%}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-card{padding:8px}.product-photo{height:190px;padding:5px;margin-bottom:9px}.product-photo img{width:100%;height:100%;object-fit:contain}
- .product-card h3{font-size:10px;min-height:48px;margin-bottom:8px}.product-meta{font-size:9px}.assurances{gap:3px;padding:7px 0;margin-bottom:9px}.assurances span{font-size:8px}.price-line{display:block}.price strong{font-size:11px}.add-btn{width:100%;margin-top:8px}
- .about-in{grid-template-columns:1fr;gap:22px}.about-mark{min-height:185px}.about-copy p{font-size:11px}.contact-grid{grid-template-columns:1fr;gap:9px}.contact-card{padding:16px}.footer-in{display:block;text-align:center}.footer-brand{display:block;margin-bottom:5px}
- .detail-in{grid-template-columns:1fr;gap:13px;padding:13px}.detail-photo{min-height:240px;height:240px}.detail-info{padding:5px 3px 8px}.detail-info h2{font-size:18px;margin:2px 0 8px}.detail-price{margin:10px 0;font-size:17px}.detail-assurances{padding:9px 0;margin:10px 0}
+  .wrap{width:calc(100% - 30px)}header{height:66px}.brand-mark{width:33px;height:33px}.brand-name b{font-size:11px}.brand-name small{font-size:8px}nav{display:none}.cart-button{padding:7px 9px;font-size:9px}
+  /* Mobile hero keeps the oil visual beside the headline. */
+  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:5px;min-height:0;padding:35px 0 22px;text-align:right;align-items:center}.hero-copy{min-width:0}.eyebrow{justify-content:flex-start;margin-bottom:9px;font-size:8px;gap:6px}.eyebrow:before{display:block;width:17px}h1{font-size:clamp(23px,6.8vw,31px);line-height:1.65;letter-spacing:-.7px}h1 span{white-space:normal}.hero-sub{font-size:10px;line-height:2;margin:8px 0 13px}.ctas{justify-content:flex-start;gap:7px}.primary,.secondary{padding:8px 10px;font-size:9px}.hero-note{justify-content:flex-start;margin-top:13px;font-size:8px;gap:6px}.hero-note:before{width:15px}
+  .hero-visual{min-height:190px;margin:0;align-self:center}.hero-art{width:115%;max-width:none}.hero-tag{bottom:-2px;left:0;padding:5px 7px;font-size:8px}.hero-tag small{font-size:7px}
+  .trust-in{grid-template-columns:1fr}.trust-item{padding:12px 3px;border-left:0;border-bottom:1px solid var(--line)}.trust-item:last-child{border:0}
+  section{padding:55px 0}.section-head{display:block;margin-bottom:20px}h2{font-size:24px}
+  .tools{display:block}.chips{margin-bottom:10px}.chip{padding:6px 10px;font-size:9px}.search{width:100%}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-card{padding:8px}.product-photo{height:190px;padding:5px;margin-bottom:9px}.product-photo img{width:100%;height:100%;object-fit:contain}
+  .product-card h3{font-size:10px;min-height:48px;margin-bottom:8px}.product-meta{font-size:9px}.assurances{gap:3px;padding:7px 0;margin-bottom:9px}.assurances span{font-size:8px}.price-line{display:block}.price strong{font-size:11px}.add-btn{width:100%;margin-top:8px}
+  /* Brand name and about copy remain side by side on mobile. */
+  .about-in{grid-template-columns:minmax(105px,.78fr) minmax(0,1.22fr);gap:12px;align-items:center}.about-mark{min-height:155px;overflow:hidden}.about-mark:before{inset:10px}.about-mark:after{inset:19px}.about-logo{font-size:clamp(21px,6vw,30px);letter-spacing:-1.8px;white-space:nowrap}.about-copy p{font-size:9px;line-height:2.15;margin-top:8px}.about-copy .primary{margin-top:12px}.contact-grid{grid-template-columns:1fr;gap:9px}.contact-card{padding:16px}.footer-in{display:block;text-align:center}.footer-brand{display:block;margin-bottom:5px}
+  /* Keep the product image inside its own box; all text flows below it. */
+  .detail-modal{width:calc(100% - 20px);max-height:calc(100dvh - 20px);top:50%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .detail-in{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px;min-width:0}
+  .detail-photo{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(175px,29vh,235px);min-height:0;max-height:235px;overflow:hidden;padding:8px;background:linear-gradient(145deg,#20221d,#11130f);border:1px solid rgba(216,184,111,.15)}
+  .detail-photo img{display:block;width:100%;height:100%;max-height:100%;min-height:0;object-fit:contain;object-position:center center}
+  .detail-info{min-width:0;padding:2px 3px 7px;overflow-wrap:anywhere}.detail-info h2{font-size:clamp(15px,4.4vw,18px);line-height:1.85;margin:3px 0 7px;position:static}.detail-info p{font-size:10px;line-height:1.9;margin:5px 0}.detail-price{margin:9px 0;font-size:17px}.detail-assurances{padding:9px 0;margin:9px 0;gap:5px}.detail-assurances span{font-size:10px}.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.detail-actions button{min-width:0;padding:9px 5px;font-size:9px}.detail-close{top:7px;left:7px;width:32px;height:32px}
 }
+@media(max-width:370px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:2px}.hero-visual{min-height:160px}.hero-art{width:125%}.hero-sub{font-size:9px}.ctas{gap:5px}.primary,.secondary{padding:7px 8px;font-size:8px}.about-in{grid-template-columns:100px minmax(0,1fr);gap:9px}.about-mark{min-height:140px}.about-logo{font-size:20px}.detail-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
