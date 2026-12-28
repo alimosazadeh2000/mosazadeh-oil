@@ -95,6 +95,8 @@ aside.on{transform:translateX(0)}.cart-head{display:flex;justify-content:space-b
 .detail-info{padding:28px 8px 15px 0}.detail-info h2{font-size:23px;line-height:1.8;margin:6px 0 15px}.detail-info p{color:var(--muted);font-size:11px}
 .detail-price{color:var(--gold2);font-size:20px;font-weight:700;margin:18px 0}.detail-assurances{display:grid;gap:8px;border-block:1px solid var(--line);padding:14px 0;margin:16px 0}.detail-assurances span{font-size:11px;color:#d0cabc}.detail-assurances i{color:var(--gold2);font-style:normal;margin-left:8px}
 .detail-actions{display:flex;gap:10px;flex-wrap:wrap}
+.discount-wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}.price del{display:inline-block;color:#777165;font-size:9px}.discount-badge{display:inline-block;color:#f05b58;font-size:9px;line-height:1.5;font-weight:600;white-space:nowrap}.telegram-section{padding:42px 0;background:linear-gradient(110deg,#141611,#0d0f0d);border-block:1px solid var(--line)}.telegram-in{display:flex;align-items:center;justify-content:space-between;gap:20px}.telegram-in h2{font-size:clamp(20px,3vw,29px)}.telegram-in .desc{max-width:680px;line-height:2}.telegram-link{white-space:nowrap}.contact-card b a{direction:ltr}.detail-old-price{font-size:11px;color:#8f8878;margin-right:8px}.detail-discount{color:#f05b58;font-size:10px;font-weight:600;margin-right:6px}.detail-actions a{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+@media(max-width:620px){.telegram-in{display:block}.telegram-in .telegram-link{margin-top:14px}.telegram-in h2{font-size:20px}.detail-actions{grid-template-columns:1fr 1fr}.detail-actions #detailTelegramShare{grid-column:1/-1}}
 @media(max-width:850px){nav{gap:17px}.hero{gap:12px;min-height:530px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-in{gap:30px}}
 @media(max-width:620px){
   .wrap{width:calc(100% - 30px)}header{height:66px}.brand-mark{width:33px;height:33px}.brand-name b{font-size:11px}.brand-name small{font-size:8px}nav{display:none}.cart-button{padding:7px 9px;font-size:9px}
@@ -123,7 +125,7 @@ aside.on{transform:translateX(0)}.cart-head{display:flex;justify-content:space-b
 <div class="topline"></div>
 <header><div class="wrap head">
  <a class="brand" href="#home"><div class="brand-mark"><span>م</span></div><div class="brand-name"><b>بازرگانی روغن موسی‌زاده</b><small>OIL &amp; LUBRICANTS</small></div></a>
- <nav><a href="#shop">محصولات</a><a href="#about">درباره ما</a><a href="#contact">تماس با ما</a></nav>
+ <nav><a href="#shop">محصولات</a><a href="#about">درباره ما</a><a href="#telegram">کانال تلگرام</a><a href="#contact">تماس با ما</a></nav>
  <button class="cart-button" id="cartOpen"><span style="color:var(--gold2);font-size:17px">▱</span> سبد خرید <span class="count" id="count">۰</span></button>
 </div></header>
 <main id="home">
@@ -163,11 +165,15 @@ aside.on{transform:translateX(0)}.cart-head{display:flex;justify-content:space-b
    <a class="primary" href="#contact">در تماس باشیم</a>
   </div>
  </div></section>
+ <section id="telegram" class="telegram-section"><div class="wrap telegram-in">
+  <div><div class="kicker">FOLLOW OUR CHANNEL</div><h2>کانال تلگرام بازرگانی موسی‌زاده</h2><p class="desc">اطلاع از محصولات، موجودی و قیمت‌های به‌روز؛ برای ثبت سفارش هر محصول می‌توانید از لینک اختصاصی همان محصول وارد سایت شوید.</p></div>
+  <a class="primary telegram-link" href="https://t.me/Oil_mosazadeh" target="_blank" rel="noopener">ورود به کانال تلگرام ↗</a>
+ </div></section>
  <section id="contact"><div class="wrap"><div class="section-head"><div><div class="kicker">GET IN TOUCH</div><h2>برای مشاوره و ثبت سفارش</h2><p class="desc">از راه‌های زیر با ما در ارتباط باشید.</p></div></div>
-  <div class="contact-grid"><div class="contact-card"><small>تماس تلفنی</small><b><a href="tel:09105151520">09105151520</a></b></div><div class="contact-card"><small>پشتیبانی و ایمیل</small><b><a href="mailto:alimosazadeh2000@gmail.com">alimosazadeh2000@gmail.com</a></b></div></div>
+  <div class="contact-grid"><div class="contact-card"><small>تماس تلفنی</small><b><a href="tel:09105151520">09105151520</a></b></div><div class="contact-card"><small>پشتیبانی و ایمیل</small><b><a href="mailto:alimosazadeh2000@gmail.com">alimosazadeh2000@gmail.com</a></b></div><div class="contact-card"><small>کانال تلگرام</small><b><a href="https://t.me/Oil_mosazadeh" target="_blank" rel="noopener">@Oil_mosazadeh</a></b></div></div>
  </div></section>
 </main>
-<footer><div class="wrap footer-in"><span class="footer-brand">بازرگانی روغن موسی‌زاده</span><span>© <span id="year"></span> · تمامی حقوق محفوظ است.</span></div></footer>
+<footer><div class="wrap footer-in"><span class="footer-brand">بازرگانی روغن موسی‌زاده · <a href="https://t.me/Oil_mosazadeh" target="_blank" rel="noopener">کانال تلگرام</a></span><span>© <span id="year"></span> · تمامی حقوق محفوظ است.</span></div></footer>
 <div class="shade" id="shade"></div>
 <aside id="cartBox"><div class="cart-head"><h2>سبد خرید</h2><button class="close" id="cartClose">×</button></div><p class="cart-hint">سقف هر سفارش: یک کارتن</p>
  <div id="items"></div><div class="total" id="total"></div>
@@ -183,7 +189,7 @@ aside.on{transform:translateX(0)}.cart-head{display:flex;justify-content:space-b
   <div class="detail-info"><div class="kicker" id="detailBrand"></div><h2 id="detailName"></h2><p>برای اطلاعات بیشتر یا ثبت سفارش، محصول را به سبد خرید اضافه کنید.</p>
    <div class="detail-price" id="detailPrice"></div>
    <div class="detail-assurances"><span><i>✓</i> تضمین اصالت کالا</span><span><i>✓</i> پشتیبانی در لحظه</span><span><i>✓</i> مهلت تست ۲۴ ساعته</span></div>
-   <div class="detail-actions"><button class="primary" id="detailAdd">افزودن به سبد خرید</button><button class="secondary" onclick="closeProduct()">بازگشت به محصولات</button></div>
+   <div class="detail-actions"><button class="primary" id="detailAdd">افزودن به سبد خرید</button><a class="secondary" id="detailTelegramShare" href="https://t.me/share/url" target="_blank" rel="noopener">اشتراک‌گذاری در تلگرام</a><button class="secondary" onclick="closeProduct()">بازگشت به محصولات</button></div>
   </div>
  </div>
 </div>
@@ -204,6 +210,7 @@ const shade=document.getElementById('shade'),cartOpen=document.getElementById('c
 let activeBrand='',detailProduct=null;
 const assuranceHTML='<div class="assurances"><span><i>✓</i> تضمین اصالت کالا</span><span><i>✓</i> پشتیبانی در لحظه</span><span><i>✓</i> مهلت تست ۲۴ ساعته</span></div>';
 function oldPrice(p){return p.off?Math.round(p.price/(1-p.off/100)/1000)*1000:Math.round(p.price*1.1)}
+function discountPercent(p){if(!p.price)return 0;const was=oldPrice(p);return was>p.price?Math.round((was-p.price)/was*100):0}
 function show(){
  const q=(search.value||'').trim().toLocaleLowerCase('fa');
  const filtered=P.filter(p=>(!activeBrand||p.b===activeBrand)&&(!q||(p.n+' '+p.b).toLocaleLowerCase('fa').includes(q)));
@@ -211,7 +218,7 @@ function show(){
   <div class="product-photo"><img src="${p.img}" alt="${p.n}" loading="lazy"></div>
   <div class="product-meta"><span>${p.b}</span><span class="stock">آماده سفارش</span></div><h3>${p.n}</h3>
   ${assuranceHTML}
-  <div class="price-line"><div class="price">${p.price?`<del>${money(oldPrice(p))}</del>`:''}<strong>${money(p.price)}</strong></div><button class="add-btn" onclick="event.stopPropagation();add(${p.id},1)">افزودن به سبد +</button></div>
+  <div class="price-line"><div class="price">${p.price?`<div class="discount-wrap"><del>${money(oldPrice(p))}</del><span class="discount-badge">${fa(discountPercent(p))}٪ تخفیف</span></div>`:''}<strong>${money(p.price)}</strong></div><button class="add-btn" onclick="event.stopPropagation();add(${p.id},1)">افزودن به سبد +</button></div>
  </article>`).join('')||'<div class="empty">محصولی با این مشخصات پیدا نشد.</div>';
 }
 ['همه محصولات',...new Set(P.map(p=>p.b))].forEach((b,i)=>{const x=document.createElement('button');x.className='chip'+(i===0?' active':'');x.textContent=b;x.onclick=()=>{activeBrand=i?b:'';document.querySelectorAll('.chip').forEach(y=>y.classList.remove('active'));x.classList.add('active');show()};chips.append(x)});
@@ -219,10 +226,13 @@ search.addEventListener('input',show);
 function openProduct(i){
  const p=P[i];if(!p)return;detailProduct=i;
  detailImg.src=p.img;detailImg.alt=p.n;detailBrand.textContent=p.b;detailName.textContent=p.n;
- detailPrice.textContent=money(p.price);detailModal.classList.add('on');detailShade.classList.add('on');document.body.style.overflow='hidden';
+ detailPrice.innerHTML=`${p.price?`<span>${money(p.price)}</span><span class="detail-old-price"><del>${money(oldPrice(p))}</del></span><span class="detail-discount">${fa(discountPercent(p))}٪ تخفیف</span>`:money(p.price)}`;
+ const productUrl=new URL(location.href);productUrl.searchParams.set('product',String(i));
+ document.getElementById('detailTelegramShare').href='https://t.me/share/url?url='+encodeURIComponent(productUrl.href)+'&text='+encodeURIComponent(p.n+' | بازرگانی روغن موسی‌زاده');
+ detailModal.classList.add('on');detailShade.classList.add('on');document.body.style.overflow='hidden';
  detailAdd.onclick=()=>{add(i,1);closeProduct();openCart()};
 }
-function closeProduct(){detailModal.classList.remove('on');detailShade.classList.remove('on');document.body.style.overflow=''}
+function closeProduct(){detailModal.classList.remove('on');detailShade.classList.remove('on');document.body.style.overflow='';if(new URLSearchParams(location.search).has('product')){const clean=new URL(location.href);clean.searchParams.delete('product');history.replaceState({},'',clean)}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProduct();closeCart()}})
 const load=()=>Object.entries(cart).reduce((s,[i,q])=>s+q/P[i].c,0);
 function add(i,d){
@@ -245,6 +255,9 @@ function order(how){
  location.href=how==='wa'?'https://wa.me/989105151520?text='+t:'sms:09105151520?body='+t;
 }
 year.textContent=new Date().getFullYear();show();draw();
+// لینک اختصاصی هر محصول برای استفاده در پست‌های کانال تلگرام: ?product=شناسه
+const linkedProduct=new URLSearchParams(location.search).get('product');
+if(linkedProduct!==null&&Number.isInteger(Number(linkedProduct))&&P[Number(linkedProduct)]){setTimeout(()=>openProduct(Number(linkedProduct)),250)}
 // Parallax بسیار ملایم روی تصویر قوطی، بدون کنترل اجباری حرکت برای کاربران حساس به انیمیشن
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const art=document.getElementById('heroArt');
