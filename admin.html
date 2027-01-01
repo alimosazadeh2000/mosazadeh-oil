@@ -5,7 +5,8 @@
 <title>پنل مدیریت فروشگاه</title>
 <style>
 body{background:#0c0c0d;color:#f3ead6;font:15px/1.8 Vazirmatn,Tahoma,sans-serif;max-width:34rem;margin:auto;padding:1rem;color-scheme:dark}
-input,button{box-sizing:border-box;width:100%;font:inherit;padding:.6rem;border-radius:8px;border:1px solid #5b4d2b;background:transparent;color:inherit}
+input,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:.6rem;border-radius:8px;border:1px solid #5b4d2b;background:transparent;color:inherit}
+textarea{min-height:145px;resize:vertical;line-height:1.9}
 label{display:block;margin-top:.6rem}
 button{margin-top:.8rem}
 .main{background:#e0ac3a;color:#17130a;font-weight:700}
@@ -71,13 +72,17 @@ function card(p){
     const num=key!=='n'&&key!=='b';if(num)i.inputMode='numeric';
     i.oninput=()=>{p[key]=num?Number(i.value.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[,٬\s]/g,'')):i.value};
   }
+  const desc=add('توضیحات محصول (در صفحه جزئیات محصول نمایش داده می‌شود)',document.createElement('textarea'));
+  desc.placeholder='مثلاً: حجم، گرانروی، سطح کیفیت API، نوع موتورهای سازگار، مزایا و نکات مصرف...';
+  desc.value=p.description||'';
+  desc.oninput=()=>{p.description=desc.value};
   const del=document.createElement('button');del.textContent='حذف محصول';s.append(del);
   let armed=false;
   del.onclick=()=>{if(!armed){armed=true;del.textContent='برای حذف دوباره بزن';return}P=P.filter(x=>x!==p);s.remove()};
   $('list').append(s);return s;
 }
 function render(){$('list').textContent='';P.forEach(card)}
-$('new').onclick=()=>{const p={id:Math.max(-1,...P.map(x=>x.id))+1,b:'',n:'',price:0,off:0,stock:0,img:''};P.push(p);card(p).scrollIntoView()};
+$('new').onclick=()=>{const p={id:Math.max(-1,...P.map(x=>x.id))+1,b:'',n:'',price:0,off:0,stock:0,img:'',description:''};P.push(p);card(p).scrollIntoView()};
 $('save').onclick=async()=>{
   const bad=P.find(p=>!p.n.trim()||!p.b.trim()||!p.img||!(p.price>=0)||!(p.off>=0&&p.off<=90)||!Number.isInteger(p.stock)||p.stock<0);
   if(bad){say('اطلاعات یا عکس «'+(bad.n||'محصول جدید')+'» کامل یا درست نیست.');return}
