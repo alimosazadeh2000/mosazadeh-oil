@@ -5,7 +5,7 @@
 <title>پنل مدیریت فروشگاه</title>
 <style>
 body{background:#0c0c0d;color:#f3ead6;font:15px/1.8 Vazirmatn,Tahoma,sans-serif;max-width:34rem;margin:auto;padding:1rem;color-scheme:dark}
-input,button{box-sizing:border-box;width:100%;font:inherit;padding:.6rem;border-radius:8px;border:1px solid #5b4d2b;background:transparent;color:inherit}
+input,button,textarea{box-sizing:border-box;width:100%;font:inherit;padding:.6rem;border-radius:8px;border:1px solid #5b4d2b;background:transparent;color:inherit}
 label{display:block;margin-top:.6rem}
 button{margin-top:.8rem}
 .main{background:#e0ac3a;color:#17130a;font-weight:700}
@@ -95,6 +95,7 @@ function card(p){
     const num=key!=='n'&&key!=='b';if(num)i.inputMode='numeric';
     i.oninput=()=>{p[key]=num?Number(i.value.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[,٬\s]/g,'')):i.value};
   }
+  const d=add('متن کادر اطلاعات (اختیاری؛ خالی = برند و عنوان خودکار)',document.createElement('textarea'));d.rows=4;d.value=p.desc||'';d.oninput=()=>{p.desc=d.value};
   const statusLabel=document.createElement('label');statusLabel.style.cssText='display:flex;align-items:center;gap:8px;margin-top:12px';
   const status=document.createElement('input');status.type='checkbox';status.checked=p.available!==false;status.style.cssText='width:auto;accent-color:#d6a63d';
   const statusText=document.createElement('span');statusText.textContent='محصول موجود و قابل سفارش است';
@@ -120,7 +121,7 @@ $('save').onclick=async()=>{
   $('save').disabled=false;
 };
 $('out').onclick=()=>{try{localStorage.removeItem('gh');localStorage.removeItem('ghe')}catch(e){}location.reload()};
-let t;function idle(){clearTimeout(t);t=setTimeout(()=>location.reload(),15*60*1000)}
+let t;function idle(){clearTimeout(t);t=setTimeout(()=>location.reload(),30*60*1000)}
 for(const ev of ['pointerdown','keydown','input','scroll'])addEventListener(ev,()=>{if(!$('panel').hidden)idle()},{passive:true});
 </script>
 </body>
